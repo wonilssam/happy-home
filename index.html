@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>행복한 우리집</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff8ee;color:#2b2118;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+img{width:120px;height:120px;border-radius:28px}
+a.go{display:block;width:100%;max-width:320px;padding:18px 0;border-radius:18px;background:#f08a24;color:#2b1a08;font-size:22px;font-weight:700;text-decoration:none}
+p{margin:0;color:#8a7a6a;font-size:14px}
+</style>
+</head>
+<body>
+<img src="icon.png" alt="">
+<a class="go" id="go" href="#">🏠 행복한 우리집 열기</a>
+<p id="tip">잠시만요, 앱을 여는 중이에요…</p>
+<script>
+const APP='https://script.google.com/macros/s/AKfycbx1-agPof0vEUjdZTDfFOsokZe0xp5mAy8ogksvEaDT_oVh4ldnyrM4lnJW8IIAFWP5Ow/exec';
+const ua=navigator.userAgent, inKakao=/KAKAOTALK/i.test(ua), android=/Android/i.test(ua);
+const chrome='intent://'+APP.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+const kakaoOut='kakaotalk://web/openExternal?url='+encodeURIComponent(APP);
+const go=document.getElementById('go'), tip=document.getElementById('tip');
+if(inKakao){
+  go.href=android?chrome:kakaoOut;
+  tip.textContent='카톡 밖(크롬)에서 열려요. 안 넘어가면 위 버튼을 눌러 주세요.';
+  location.href=kakaoOut;
+}else{
+  go.href=APP;
+  location.replace(APP);
+}
+</script>
+</body>
+</html>
